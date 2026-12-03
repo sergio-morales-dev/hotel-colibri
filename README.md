@@ -67,14 +67,37 @@ hotel-colibri/
    Resultado esperado: `8 de 8 pruebas correctas`.
 
 _(Pasos del servicio de pagos, de MySQL y de la API: se agregan conforme se terminan.)_
+## Endpoints de la API
+
+| Método y URI | Respuestas |
+|---|---|
+| `GET /api/v1/habitaciones` | 200 |
+| `GET /api/v1/habitaciones?entrada=2027-01-15&salida=2027-01-18&huespedes=2` | 200 (solo disponibles) · 400 |
+| `GET /api/v1/habitaciones/{numero}` | 200 · 404 |
+| `POST /api/v1/habitaciones` | 201 + Location · 400 · 409 |
+| `PUT /api/v1/habitaciones/{numero}` | 200 · 400 · 404 |
+| `PATCH /api/v1/habitaciones/{numero}` `{"activa": false}` | 200 · 400 · 404 |
+| `POST /api/v1/huespedes` | 201 + Location · 400 · 409 |
+| `GET /api/v1/huespedes/{id}` | 200 · 404 |
+| `POST /api/v1/reservas` | 201 + Location (`PENDIENTE`) · 400 · 404 · 409 · 422 |
+| `GET /api/v1/reservas` (`?estado=...&huesped=...`) | 200 |
+| `GET /api/v1/reservas/{id}` | 200 · 404 |
+| `GET /api/v1/divisas` | 200 · 503 |
+| `GET /api/v1/reservas/{id}/cotizacion?moneda=USD` | 200 · 400 · 404 · 502 · 503 |
+| `POST /api/v1/reservas/{id}/pago` | 200 (`CONFIRMADA`) · 400 · 402 · 404 · 409 · 503 |
+| `POST /api/v1/reservas/{id}/factura` | 201 (`Invoice`) · 400 · 404 · 409 · 503 |
+| `POST /api/v1/reservas/{id}/cancelacion` | 200 (`CANCELADA` + reembolso si estaba pagada) · 404 · 409 · 503 |
+| `POST /api/v1/reservas/{id}/llegada` | 200 (`EN_CURSO`) · 404 · 409 |
+| `POST /api/v1/reservas/{id}/salida` | 200 (`FINALIZADA`) · 404 · 409 |
+
+Documentación interactiva OpenAPI disponible al arrancar la API en `http://localhost:8080/swagger-ui.html`.
 
 ## Estado
 
-- ✅ Servicio SOAP de divisas con WSDL, validación lxml y Faults (`soap/divisas_service.py`, puerto 8001)
-- ✅ API REST: habitaciones, huéspedes, reservas (regla de no traslape) y cotización en divisas vía SOAP (`api/`, puerto 8080)
-- ✅ Servicio SOAP de pagos y facturación con 18 pruebas en `zeep` (`soap/pagos_service.py`, puerto 8002)
-- ⏳ Integración de pagos, facturación y ciclo de vida completo en la API REST
-- ⏳ Documentación OpenAPI (`springdoc`), colección de Postman (18 casos) y documento final de arquitectura
+- ✅ Servicio SOAP de divisas con WSDL, validación `lxml`, `Faults` y 8 pruebas en `zeep` (`soap/divisas_service.py`, puerto 8001)
+- ✅ Servicio SOAP de pagos y facturación con `reembolsarPago`, `emitirFactura` y 18 pruebas en `zeep` (`soap/pagos_service.py`, puerto 8002)
+- ✅ API REST: habitaciones, huéspedes, reservas (no traslape), cotización en divisas, pagos, facturación y ciclo de vida completo (`api/`, puerto 8080)
+- ✅ Documentación OpenAPI (`springdoc`), respuestas JSON-LD (`schema.org`), manejo uniforme con `ProblemDetail` y colección de Postman (`docs/Hotel_Colibri.postman_collection.json`)
 
 ## Uso de inteligencia artificial
 
