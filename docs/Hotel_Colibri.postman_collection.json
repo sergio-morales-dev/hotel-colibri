@@ -1,0 +1,198 @@
+{
+  "info": {
+    "name": "Hotel Colibrí · API REST (18 casos)",
+    "description": "Colección de pruebas integrales de la API REST del Hotel Colibrí (divisas, habitaciones, huéspedes, reservas, pagos, facturación y ciclo de vida).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Listar monedas disponibles (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/divisas"
+      }
+    },
+    {
+      "name": "00. Preparación · Crear huésped (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Torres\",\n  \"email\": \"ana@correo.mx\",\n  \"telefono\": \"2291234567\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/huespedes"
+      }
+    },
+    {
+      "name": "02. Crear reserva válida RES-1 (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped\": 1,\n  \"habitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-15\",\n  \"fechaSalida\": \"2027-01-18\",\n  \"numHuespedes\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas"
+      }
+    },
+    {
+      "name": "03. Rechazar traslape de fechas (409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped\": 1,\n  \"habitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-17\",\n  \"fechaSalida\": \"2027-01-19\",\n  \"numHuespedes\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas"
+      }
+    },
+    {
+      "name": "04. Rechazar capacidad excedida (422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped\": 1,\n  \"habitacion\": \"102\",\n  \"fechaEntrada\": \"2027-02-01\",\n  \"fechaSalida\": \"2027-02-03\",\n  \"numHuespedes\": 5\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas"
+      }
+    },
+    {
+      "name": "05. Consultar habitaciones disponibles (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/habitaciones?entrada=2027-01-15&salida=2027-01-18&huespedes=2"
+      }
+    },
+    {
+      "name": "06. Cotizar reserva en USD (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/reservas/1/cotizacion?moneda=USD"
+      }
+    },
+    {
+      "name": "07. Cotizar con moneda no soportada JPY (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/reservas/1/cotizacion?moneda=JPY"
+      }
+    },
+    {
+      "name": "08. Pagar reserva con fondos insuficientes (402)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_fondos_insuficientes\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas/1/pago"
+      }
+    },
+    {
+      "name": "09. Pagar reserva aprobado en USD (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas/1/pago"
+      }
+    },
+    {
+      "name": "10. Rechazar segundo pago en reserva confirmada (409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas/1/pago"
+      }
+    },
+    {
+      "name": "11. Facturar con RFC inválido (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rfc\": \"ABC123\",\n  \"razonSocial\": \"Ana Torres\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas/1/factura"
+      }
+    },
+    {
+      "name": "12. Emitir factura válida (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Ana Torres\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas/1/factura"
+      }
+    },
+    {
+      "name": "13. Rechazar factura duplicada (409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Ana Torres\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas/1/factura"
+      }
+    },
+    {
+      "name": "14. Registrar llegada / Check-in (200)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/reservas/1/llegada"
+      }
+    },
+    {
+      "name": "15. Registrar salida / Check-out (200)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/reservas/1/salida"
+      }
+    },
+    {
+      "name": "16. Rechazar cancelación de reserva FINALIZADA (409)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/reservas/1/cancelacion"
+      }
+    },
+    {
+      "name": "17. Cancelar reserva CONFIRMADA con reembolso SOAP (200)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/reservas/2/cancelacion"
+      }
+    },
+    {
+      "name": "18. Servicio SOAP apagado (503 Service Unavailable)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/reservas/1/cotizacion?moneda=USD"
+      }
+    }
+  ]
+}
