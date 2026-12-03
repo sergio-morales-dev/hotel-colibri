@@ -72,7 +72,7 @@ _(Pasos del servicio de pagos, de MySQL y de la API: se agregan conforme se term
 
 - ✅ Servicio SOAP de divisas con WSDL, validación lxml y Faults (`soap/divisas_service.py`, puerto 8001)
 - ✅ API REST: habitaciones, huéspedes, reservas (regla de no traslape) y cotización en divisas vía SOAP (`api/`, puerto 8080)
-- ⏳ Servicio SOAP de pagos y facturación: completar `reembolsarPago` y `emitirFactura` (`soap/pagos_service.py`, puerto 8002)
+- ✅ Servicio SOAP de pagos y facturación con 18 pruebas en `zeep` (`soap/pagos_service.py`, puerto 8002)
 - ⏳ Integración de pagos, facturación y ciclo de vida completo en la API REST
 - ⏳ Documentación OpenAPI (`springdoc`), colección de Postman (18 casos) y documento final de arquitectura
 
