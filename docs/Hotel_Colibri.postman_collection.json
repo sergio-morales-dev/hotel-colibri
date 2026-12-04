@@ -12,17 +12,15 @@
   ],
   "item": [
     {
-      "name": "01. Listar monedas disponibles (200)",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/v1/divisas"
-      }
-    },
-    {
       "name": "00. Preparación · Crear huésped (201)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"nombre\": \"Ana Torres\",\n  \"email\": \"ana@correo.mx\",\n  \"telefono\": \"2291234567\"\n}"
@@ -31,10 +29,22 @@
       }
     },
     {
+      "name": "01. Listar monedas disponibles (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/divisas"
+      }
+    },
+    {
       "name": "02. Crear reserva válida RES-1 (201)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"huesped\": 1,\n  \"habitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-15\",\n  \"fechaSalida\": \"2027-01-18\",\n  \"numHuespedes\": 2\n}"
@@ -46,7 +56,12 @@
       "name": "03. Rechazar traslape de fechas (409)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"huesped\": 1,\n  \"habitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-17\",\n  \"fechaSalida\": \"2027-01-19\",\n  \"numHuespedes\": 2\n}"
@@ -58,7 +73,12 @@
       "name": "04. Rechazar capacidad excedida (422)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"huesped\": 1,\n  \"habitacion\": \"102\",\n  \"fechaEntrada\": \"2027-02-01\",\n  \"fechaSalida\": \"2027-02-03\",\n  \"numHuespedes\": 5\n}"
@@ -91,7 +111,12 @@
       "name": "08. Pagar reserva con fondos insuficientes (402)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_fondos_insuficientes\"\n}"
@@ -103,7 +128,12 @@
       "name": "09. Pagar reserva aprobado en USD (200)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}"
@@ -115,7 +145,12 @@
       "name": "10. Rechazar segundo pago en reserva confirmada (409)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}"
@@ -127,7 +162,12 @@
       "name": "11. Facturar con RFC inválido (400)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"rfc\": \"ABC123\",\n  \"razonSocial\": \"Ana Torres\"\n}"
@@ -139,7 +179,12 @@
       "name": "12. Emitir factura válida (201)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Ana Torres\"\n}"
@@ -151,7 +196,12 @@
       "name": "13. Rechazar factura duplicada (409)",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Ana Torres\"\n}"
@@ -178,6 +228,40 @@
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/v1/reservas/1/cancelacion"
+      }
+    },
+    {
+      "name": "16a. Preparación · Crear reserva RES-2 (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped\": 1,\n  \"habitacion\": \"201\",\n  \"fechaEntrada\": \"2027-02-10\",\n  \"fechaSalida\": \"2027-02-12\",\n  \"numHuespedes\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas"
+      }
+    },
+    {
+      "name": "16b. Preparación · Pagar RES-2 en MXN (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"moneda\": \"MXN\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/reservas/2/pago"
       }
     },
     {
